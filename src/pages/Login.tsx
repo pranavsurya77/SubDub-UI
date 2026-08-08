@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { api, apiBase } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -20,6 +20,15 @@ export function LoginPage() {
   const [password, setPassword] = useState<string>('');
   const [error, setError] = useState<string>('');
   const [busy, setBusy] = useState<boolean>(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const googleError = params.get('google_error');
+    if (googleError) {
+      setError(decodeURIComponent(googleError));
+      window.history.replaceState({}, '', location.pathname);
+    }
+  }, [location.search, location.pathname]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
