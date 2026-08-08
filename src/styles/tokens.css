@@ -1,0 +1,148 @@
+/* ============================================================
+   SubDub · Design tokens
+   Editorial / corporate inspired.
+   Off-white surface, pure black primary, fresh green accent.
+   Pastel palette for data viz.
+   ============================================================ */
+
+:root {
+  /* —— Surface (light) ————————————————————————————— */
+  --bg:           oklch(98.4% 0.006 95);    /* warm off-white, almost paper */
+  --bg-grain:     oklch(97%   0.008 95);    /* slightly darker for panels */
+  --surface:      oklch(99.5% 0.003 95);    /* card surface — near white */
+  --surface-2:    oklch(96%   0.005 95);
+  --surface-3:    oklch(92%   0.008 95);
+  --sidebar:      oklch(13%   0.005 240);   /* near-black for sidebar */
+  --sidebar-ink:  oklch(96%   0.005 95);
+  --sidebar-muted: oklch(64%  0.008 240);
+  --sidebar-line:  oklch(22%  0.006 240);
+
+  --ink:          oklch(15%   0.005 240);   /* near black, neutral */
+  --ink-soft:     oklch(32%   0.006 240);
+  --muted:        oklch(48%   0.008 240);
+  --muted-2:      oklch(62%   0.008 240);
+  --line:         oklch(90%   0.006 95);
+  --line-strong:  oklch(82%   0.008 95);
+
+  /* Brand = pure black for primary CTA + green for trend */
+  --brand-50:     oklch(96%   0.030 145);
+  --brand-100:    oklch(93%   0.060 145);
+  --brand-200:    oklch(88%   0.110 145);
+  --brand-300:    oklch(82%   0.150 145);
+  --brand-400:    oklch(72%   0.165 145);
+  --brand-500:    oklch(64%   0.170 145);   /* main green */
+  --brand-600:    oklch(56%   0.165 145);
+  --brand-700:    oklch(48%   0.150 145);
+
+  /* accent (warm orange-red — sparingly used) */
+  --accent-400:   oklch(72%   0.170 35);
+  --accent-500:   oklch(64%   0.180 35);
+  --accent-600:   oklch(54%   0.170 35);
+
+  /* state */
+  --success: oklch(64% 0.170 145);   /* same as brand */
+  --warning: oklch(72% 0.150 75);
+  --danger:  oklch(60% 0.180 25);
+  --info:    oklch(64% 0.130 240);
+
+  /* —— Pastel palette for data viz ——————————————————— */
+  --cat-pink:     oklch(82% 0.090 350);  /* soft pink */
+  --cat-purple:   oklch(80% 0.080 295);  /* lavender */
+  --cat-blue:     oklch(83% 0.075 235);  /* sky */
+  --cat-mint:     oklch(85% 0.110 160);  /* mint */
+  --cat-amber:    oklch(85% 0.110 80);   /* warm */
+  --cat-coral:    oklch(80% 0.100 25);   /* coral */
+  --cat-grey:     oklch(72% 0.005 240);
+
+  /* category swatches (back-compat aliases) */
+  --cat-entertainment: var(--cat-pink);
+  --cat-productivity:  var(--cat-purple);
+  --cat-education:     var(--cat-blue);
+  --cat-gaming:        var(--cat-coral);
+  --cat-sports:        var(--cat-amber);
+  --cat-utilities:     var(--cat-mint);
+  --cat-other:         var(--cat-grey);
+
+  /* radii — softer, more rounded (less boxy) */
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 14px;
+  --r-4: 18px;
+  --r-pill: 999px;
+
+  /* elevation */
+  --shadow-1: 0 1px 0 rgba(15, 15, 20, 0.04);
+  --shadow-2: 0 4px 14px -4px rgba(15, 15, 20, 0.08);
+  --shadow-3: 0 16px 40px -8px rgba(15, 15, 20, 0.12);
+  --shadow-pop: 0 24px 60px -12px rgba(15, 15, 20, 0.20);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 360ms;
+  --dur-4: 540ms;
+
+  /* layout */
+  --sidebar-w: 248px;
+  --sidebar-w-collapsed: 72px;
+  --content-max: 1280px;
+  --header-h: 72px;
+
+  /* type */
+  --font-sans: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-display: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+}
+
+/* ============================================================
+   Dark theme — refined editorial dark
+   ============================================================ */
+[data-theme="dark"] {
+  --bg:           oklch(11% 0.006 240);
+  --bg-grain:     oklch(13% 0.006 240);
+  --surface:      oklch(16% 0.008 240);
+  --surface-2:    oklch(20% 0.008 240);
+  --surface-3:    oklch(24% 0.008 240);
+  --sidebar:      oklch(8%  0.004 240);
+  --sidebar-ink:  oklch(96% 0.005 95);
+  --sidebar-muted: oklch(64% 0.008 240);
+  --sidebar-line:  oklch(20% 0.006 240);
+
+  --ink:          oklch(96%  0.004 95);
+  --ink-soft:     oklch(82%  0.006 95);
+  --muted:        oklch(64%  0.008 95);
+  --muted-2:      oklch(50%  0.008 95);
+  --line:         oklch(25%  0.008 240);
+  --line-strong:  oklch(34%  0.010 240);
+
+  --brand-50:     oklch(20% 0.040 145);
+  --brand-100:    oklch(24% 0.060 145);
+  --brand-200:    oklch(30% 0.090 145);
+  --brand-300:    oklch(42% 0.130 145);
+  --brand-400:    oklch(58% 0.155 145);
+  --brand-500:    oklch(68% 0.160 145);
+  --brand-600:    oklch(76% 0.150 145);
+  --brand-700:    oklch(84% 0.110 145);
+
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 16px 40px -8px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 30px 80px -12px rgba(0, 0, 0, 0.7);
+
+  /* dark cat palette slightly more saturated */
+  --cat-pink:     oklch(76% 0.110 350);
+  --cat-purple:   oklch(74% 0.100 295);
+  --cat-blue:     oklch(76% 0.095 235);
+  --cat-mint:     oklch(78% 0.130 160);
+  --cat-amber:    oklch(80% 0.130 80);
+  --cat-coral:    oklch(74% 0.120 25);
+  --cat-grey:     oklch(56% 0.005 240);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+  }
+}
