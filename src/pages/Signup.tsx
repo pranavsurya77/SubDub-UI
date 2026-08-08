@@ -85,7 +85,7 @@ export function SignupPage() {
               <Button type="submit" full disabled={busy || !valid}>
                 {busy ? 'Creating…' : 'Create your account'}
               </Button>
-              <p className="legal">By signing up, you agree to our <a href="#">Terms</a> & <a href="#">Privacy Policy</a>.</p>
+              <p className="legal">By signing up, you agree to our <button type="button">Terms</button> &amp; <button type="button">Privacy Policy</button>.</p>
             </form>
             <p className="switch-line">
               Have an account? <button onClick={() => navigate('/login')}>Log in</button>

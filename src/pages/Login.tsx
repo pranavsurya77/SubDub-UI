@@ -36,7 +36,7 @@ export function LoginPage() {
 
   return (
     <div className="auth">
-      <div className="auth-card auth-card-with-art">
+      <div className="auth-card">
         <section className="auth-form">
           <button className="back-link" onClick={() => navigate('/')}>← Back to home</button>
           <div className="auth-inner">

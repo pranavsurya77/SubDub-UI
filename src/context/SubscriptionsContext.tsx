@@ -16,27 +16,11 @@ interface SubscriptionsContextValue {
 
 const SubscriptionsContext = createContext<SubscriptionsContextValue | null>(null);
 
-const futureDate = (days: number): string => {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return d.toISOString();
-};
-
-const SAMPLE_SUBSCRIPTIONS: Subscription[] = [
-  { _id: 'sample-1', name: 'Spotify',  price: 10.99, currency: 'USD', frequency: 'monthly', category: 'entertainment', paymentMethod: '•••• 4242', plan: 'Family',  status: 'active', startDate: '2025-05-04', renewalDate: futureDate(12) },
-  { _id: 'sample-2', name: 'Figma',    price: 15,    currency: 'USD', frequency: 'monthly', category: 'productivity',  paymentMethod: '•••• 8821', plan: 'Professional', status: 'active', startDate: '2025-01-18', renewalDate: futureDate(4) },
-  { _id: 'sample-3', name: 'Notion',   price: 96,    currency: 'USD', frequency: 'yearly',  category: 'productivity',  paymentMethod: 'Direct debit', plan: 'Plus', status: 'active', startDate: '2024-11-12', renewalDate: futureDate(45) },
-  { _id: 'sample-4', name: 'Netflix',  price: 17.99, currency: 'USD', frequency: 'monthly', category: 'entertainment', paymentMethod: '•••• 2048', plan: 'Standard', status: 'active', startDate: '2024-08-22', renewalDate: futureDate(20) },
-  { _id: 'sample-5', name: 'GitHub',   price: 4,     currency: 'USD', frequency: 'monthly', category: 'productivity',  paymentMethod: '•••• 7821', plan: 'Team', status: 'active', startDate: '2025-02-01', renewalDate: futureDate(28) },
-  { _id: 'sample-6', name: 'LinkedIn', price: 239.88, currency: 'USD', frequency: 'yearly',  category: 'productivity',  paymentMethod: '•••• 4242', plan: 'Career', status: 'cancelled', startDate: '2024-09-14', renewalDate: null },
-];
-
 export function SubscriptionsProvider({ children }: { children: ReactNode }) {
   const { user, isAuthenticated } = useAuth();
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
-  const [usedSample, setUsedSample] = useState(false);
 
   const load = useCallback(async () => {
     if (!user?._id) return;
@@ -46,16 +30,11 @@ export function SubscriptionsProvider({ children }: { children: ReactNode }) {
       const data = await api.get<Subscription[]>(`/subscriptions/user/${user._id}`);
       setSubscriptions(Array.isArray(data) ? data : []);
     } catch (err) {
-      const error = err instanceof Error ? err : new Error('Failed to load subscriptions');
-      setError(error);
-      if (!usedSample) {
-        setSubscriptions(SAMPLE_SUBSCRIPTIONS);
-        setUsedSample(true);
-      }
+      setError(err instanceof Error ? err : new Error('Failed to load subscriptions'));
     } finally {
       setLoading(false);
     }
-  }, [user, usedSample]);
+  }, [user]);
 
   useEffect(() => {
     if (isAuthenticated) void load();

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { BrandMark } from '../components/brand/BrandMark.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { BrandIcon } from '../components/brand/BrandIcon.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import { moneyShort } from '../lib/format.js';
 
 const OPTIONS = [
@@ -13,8 +14,10 @@ const OPTIONS = [
 
 export function OnboardingPage() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [selected, setSelected] = useState<string>('personal');
   const finish = () => navigate('/dashboard');
+  const firstName = (user?.name || 'there').split(' ')[0];
 
   return (
     <div className="onboard">
@@ -22,7 +25,7 @@ export function OnboardingPage() {
         <div className="left">
           <BrandMark />
           <p className="welcome" style={{ marginTop: 12 }}>
-            Welcome, <b>friend</b>
+            Welcome, <b>{firstName}</b>
           </p>
           <h1>What do you want<br />to manage?</h1>
           <div className="options">

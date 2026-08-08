@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CalendarDays, TrendingUp, Wallet, Activity, Plus, Sparkles, ListFilter, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { CalendarDays, TrendingUp, Wallet, Activity, Plus, Sparkles, ListFilter, ChevronRight, AlertCircle } from 'lucide-react';
 import { AppShell } from '../components/layout/AppShell.jsx';
 import { Topbar } from '../components/layout/Topbar.jsx';
 import { StatCard } from '../components/dashboard/StatCard.jsx';
@@ -22,7 +22,7 @@ import type { Subscription } from '../lib/types.js';
 export function DashboardPage() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const { subscriptions, loading, remove } = useSubscriptions();
+  const { subscriptions, loading, remove, error } = useSubscriptions();
   const [period, setPeriod] = useState<string>('m');
   const [activeSub, setActiveSub] = useState<Subscription | null>(null);
   const { scan } = useScan();
@@ -73,17 +73,6 @@ export function DashboardPage() {
 
   const firstName = (user?.name || 'there').split(' ')[0];
 
-  // Compute month-over-month change based on the chart distribution so the
-  // delta is dynamic: if monthlyTotal is 0 (no subs), the delta is "—".
-  const monthlyDelta = useMemo(() => {
-    if (monthlyTotal === 0) return null;
-    const lastMonth = monthlyTotal * 0.95;  // matches the chart's penultimate bar
-    const current = monthlyTotal;
-    const diff = current - lastMonth;
-    const pct = (diff / lastMonth) * 100;
-    return { pct, dir: pct >= 0 ? 'up' : 'down' };
-  }, [monthlyTotal]);
-
   const uniqueCategories = useMemo(() => {
     const set = new Set<string>();
     active.forEach(s => set.add(s.category));
@@ -113,7 +102,14 @@ export function DashboardPage() {
       />
 
       {subscriptions.length === 0 ? (
-        <EmptyState onAdd={() => navigate('/add')} />
+        <>
+          {error && (
+            <div className="form-error" style={{ marginBottom: 16 }}>
+              <AlertCircle size={14} /> Couldn't load your subscriptions — {error.message}
+            </div>
+          )}
+          <EmptyState onAdd={() => navigate('/add')} />
+        </>
       ) : (
         <>
           <div className="hero-stat rise">
@@ -121,16 +117,11 @@ export function DashboardPage() {
               <span className="kicker-on-dark">Total monthly spend</span>
               <h1>{moneyShort(monthlyTotal, currency)}</h1>
               <div className="delta">
-                {monthlyDelta ? (
-                  <>
-                    {monthlyDelta.dir === 'up' ? <ArrowUpRight size={14} /> : (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m17 7-10 10M15 17H7V9"/></svg>
-                    )}
-                    <span>{monthlyDelta.dir === 'up' ? '+' : ''}{monthlyDelta.pct.toFixed(1)}% vs. last month</span>
-                  </>
-                ) : (
-                  <span style={{ opacity: 0.7 }}>Add a subscription to see trends</span>
-                )}
+                <span style={{ opacity: 0.7 }}>
+                  {active.length > 0
+                    ? `${renewalsThisWeek} renewal${renewalsThisWeek === 1 ? '' : 's'} this week`
+                    : 'Add a subscription to see trends'}
+                </span>
               </div>
               <p className="summary">
                 {active.length === 0

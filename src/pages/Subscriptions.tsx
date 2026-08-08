@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Pencil, Trash2, Plus, Search, LayoutGrid, List, ChevronDown } from 'lucide-react';
+import { Pencil, Trash2, Plus, Search, LayoutGrid, List, ChevronDown, AlertCircle } from 'lucide-react';
 import { AppShell } from '../components/layout/AppShell.jsx';
 import { Topbar } from '../components/layout/Topbar.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -21,7 +21,7 @@ type ViewMode = 'list' | 'cards';
 export function SubscriptionsPage() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const { subscriptions, remove } = useSubscriptions();
+  const { subscriptions, remove, error } = useSubscriptions();
   const toast = useToast();
   const { theme } = useTheme();
   const dark = theme === 'dark';
@@ -115,6 +115,12 @@ export function SubscriptionsPage() {
           { value: 'recent', label: 'Recently added' },
         ]} compact />
       </div>
+
+      {error && subscriptions.length === 0 && (
+        <div className="form-error" style={{ marginBottom: 16 }}>
+          <AlertCircle size={14} /> Couldn't load your subscriptions — {error.message}
+        </div>
+      )}
 
       {view === 'list' ? (
         <div className="table">

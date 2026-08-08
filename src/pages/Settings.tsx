@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Shield, Mail, Bell, Trash2, LogOut, Palette, CreditCard, Plus, X, AlertCircle, Edit3, Check } from 'lucide-react';
 import { AppShell } from '../components/layout/AppShell.jsx';
@@ -16,6 +16,7 @@ import { CURRENCIES, maskPaymentDetail, maskCardholder } from '../lib/format.js'
 import { BRAND_OPTIONS } from '../components/ui/PaymentMethodPicker.jsx';
 import type { PaymentMethod, PaymentMethodType } from '../context/PaymentContext.jsx';
 import type { Currency } from '../lib/types.js';
+import type { User as UserRecord } from '../lib/types.js';
 
 const TABS = [
   { id: 'profile',       label: 'Profile',       icon: User },
@@ -116,6 +117,38 @@ export function SettingsPage() {
   };
   const removeEmail = (email: string) => setAdditionalEmails(additionalEmails.filter((e: string) => e !== email));
 
+  const avatarRef = useRef<HTMLInputElement>(null);
+  const [avatarBusy, setAvatarBusy] = useState(false);
+
+  const changeAvatar = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setAvatarBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append('avatar', file);
+      const data = await api.put<Partial<UserRecord>>('/users/me/avatar', fd);
+      updateUser(data);
+      toast.success('Avatar updated');
+    } catch (err) {
+      toast.danger(err instanceof Error ? err.message : 'Failed to update avatar');
+    } finally {
+      setAvatarBusy(false);
+    }
+  };
+
+  const deleteAccount = async () => {
+    if (!window.confirm('Delete your account? This permanently removes your account, subscriptions, and connected data.')) return;
+    try {
+      await api.del('/users/me');
+      await logout();
+      navigate('/');
+    } catch (err) {
+      toast.danger(err instanceof Error ? err.message : 'Failed to delete account');
+    }
+  };
+
   const toggleCustomDay = (n: number) => {
     setNotif(prev => {
       const days = prev.customDays.includes(n)
@@ -154,7 +187,10 @@ export function SettingsPage() {
                     <b>{form.name || 'You'}</b>
                     <small>@{form.username || 'user'} · {form.email || 'no email'}</small>
                   </div>
-                  <Button variant="secondary" size="sm">Change avatar</Button>
+                  <Button variant="secondary" size="sm" onClick={() => avatarRef.current?.click()} disabled={avatarBusy}>
+                    {avatarBusy ? 'Uploading…' : 'Change avatar'}
+                  </Button>
+                  <input ref={avatarRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={changeAvatar} />
                 </div>
               </div>
 
@@ -191,7 +227,7 @@ export function SettingsPage() {
                     <b style={{ color: 'var(--danger)' }}>Delete account</b>
                     <small>Permanently remove your account, subscriptions, and connected data.</small>
                   </div>
-                  <Button variant="danger" size="sm">
+                  <Button variant="danger" size="sm" onClick={deleteAccount}>
                     <Trash2 size={14} /> Delete account
                   </Button>
                 </div>
@@ -248,8 +284,8 @@ export function SettingsPage() {
               <div className="panel-section" style={{ borderColor: 'color-mix(in oklch, var(--danger) 20%, var(--line))' }}>
                 <div className="row">
                   <div className="meta">
-                    <b>Sign out everywhere</b>
-                    <small>Sign out of this device and require sign-in again next time.</small>
+                    <b>Sign out</b>
+                    <small>Sign out of this device. You'll need to sign in again next time.</small>
                   </div>
                   <Button variant="danger" size="sm" onClick={() => logout()}>
                     <LogOut size={14} /> Sign out

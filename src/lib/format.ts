@@ -16,17 +16,17 @@ export const money = (value: number | string, currency: string = 'USD'): string 
 export const moneyShort = (value: number | string, currency: string = 'USD'): string => {
   const number = Number(value) || 0;
   const abs = Math.abs(number);
-  try {
-    if (abs >= 1_000_000) {
-      const fmt = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(number);
-      return `${fmt} ${currency}`;
+  if (abs >= 10_000) {
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency,
+        notation: 'compact',
+        maximumFractionDigits: 1,
+      }).format(number);
+    } catch {
+      /* fall through to regular money */
     }
-    if (abs >= 10_000) {
-      const fmt = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(number);
-      return `${fmt} ${currency}`;
-    }
-  } catch {
-    /* fall through to regular money */
   }
   return money(number, currency);
 };

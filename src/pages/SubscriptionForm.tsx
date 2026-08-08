@@ -174,7 +174,7 @@ export function SubscriptionFormPage() {
                 </button>
               </label>
               {popularOpen && (
-                <div className="pm-menu rise-sm" style={{ width: '100%', top: 'calc(100% - 4px)' }}>
+                <div className="pm-menu rise-sm">
                   <div className="pm-search">
                     <Search size={14} />
                     <input
@@ -282,7 +282,7 @@ export function SubscriptionFormPage() {
                     key={cat.id}
                     className={form.category === cat.id ? 'active' : ''}
                     onClick={() => setForm({ ...form, category: cat.id })}
-                    style={form.category === cat.id ? { borderColor: categoryColor(cat.id), background: `${categoryColor(cat.id)}1a`, color: categoryColor(cat.id) } : {}}
+                    style={form.category === cat.id ? { borderColor: categoryColor(cat.id), background: `${categoryColor(cat.id)}1a`, color: 'var(--ink)' } : {}}
                   >
                     <Icon size={16} />
                     {cat.label}
